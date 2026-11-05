@@ -1,0 +1,11 @@
+node_modules
+.next
+.vercel
+baileys_auth
+baileys_auth_local
+.env
+.env.local
+.env.*.local
+dist
+*.tsbuildinfo
+.system_generated

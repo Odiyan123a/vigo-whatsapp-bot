@@ -1,0 +1,76 @@
+/* ===================================================================
+   VIGO STORE — Global Styles (Clean Modern E-Commerce Theme)
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    @apply bg-[#fafafc] text-gray-900;
+  }
+
+  ::selection {
+    @apply bg-gray-900 text-white;
+  }
+}
+
+/* ─── Clean Scrollbar ─────────────────────────────────────────────── */
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+/* ─── Components ───────────────────────────────────────────────────── */
+
+@layer components {
+  .vigo-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .vigo-card {
+    @apply rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300;
+  }
+
+  .vigo-card-hover {
+    @apply vigo-card hover:-translate-y-1 hover:shadow-xl hover:border-gray-200;
+  }
+
+  .vigo-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-6 py-3 font-semibold text-white transition-all duration-200 hover:bg-black active:scale-[0.98] shadow-sm;
+  }
+
+  .vigo-btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-semibold text-white transition-all duration-200 hover:bg-[#20ba59] active:scale-[0.98] shadow-sm;
+  }
+
+  .vigo-input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900;
+  }
+}

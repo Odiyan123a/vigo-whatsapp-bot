@@ -1,0 +1,16 @@
+name: Vigo WhatsApp 24-7 Keep-Alive
+
+on:
+  schedule:
+    # Runs every 5 minutes 24/7/365 to keep Render web service awake
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Cloud Service
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://vigo-whatsapp-bot.onrender.com)
+          echo "Render Keep-Alive Ping HTTP Status: $STATUS"

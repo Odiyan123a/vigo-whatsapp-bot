@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vigo-whatsapp-ai-24-7
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node --experimental-websocket scripts/whatsapp-web-bridge.mjs
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: GROQ_API_KEY
+        value: ***REMOVED_GROQ_KEY***
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://amcuigaixfgmokxuiouv.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        value: ***REMOVED_SUPABASE_KEY***
