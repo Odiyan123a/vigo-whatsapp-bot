@@ -7,7 +7,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { Loader2, AlertCircle, Eye, EyeOff, ShieldCheck, KeyRound, ArrowRight } from 'lucide-react';
+import { Loader2, AlertCircle, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -32,25 +32,7 @@ export default function AdminLoginPage() {
 
     const cleanUser = username.trim().toLowerCase();
 
-    // 1. Check for Master Admin Credentials (ID: admin, Password: admin)
-    if (
-      (cleanUser === 'admin' || cleanUser === 'admin@vigostore.com') &&
-      (password === 'admin' || password === 'admin123')
-    ) {
-      try {
-        await fetch('/api/auth', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: cleanUser, password }),
-        });
-      } catch {
-        // Fallback to client cookie if network fails
-      }
-      grantAdminSession();
-      return;
-    }
-
-    // 2. Otherwise authenticate via /api/auth or Supabase Auth
+    // Authenticate via /api/auth or Supabase Auth
     try {
       const res = await fetch('/api/auth', {
         method: 'POST',
@@ -88,12 +70,6 @@ export default function AdminLoginPage() {
     }
   };
 
-  const handleQuickInstantLogin = () => {
-    setUsername('admin');
-    setPassword('admin');
-    grantAdminSession();
-  };
-
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#fafafc] px-4 py-12">
       <div className="w-full max-w-sm">
@@ -112,29 +88,6 @@ export default function AdminLoginPage() {
 
         {/* Clean Login Card */}
         <div className="rounded-3xl border border-gray-200/80 bg-white p-7 shadow-sm">
-          {/* Quick Access Card */}
-          <div className="mb-5 rounded-2xl border border-gray-100 bg-gray-50/80 p-3.5 text-xs text-gray-600">
-            <div className="flex items-center justify-between font-semibold text-gray-900 mb-1">
-              <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-gray-500">
-                <KeyRound className="h-3.5 w-3.5 text-gray-700" />
-                Master Access
-              </span>
-              <span className="rounded bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-100">
-                ACTIVE
-              </span>
-            </div>
-            <div className="font-mono text-xs text-gray-700 mt-1">
-              admin / admin
-            </div>
-            <button
-              type="button"
-              onClick={handleQuickInstantLogin}
-              className="mt-2.5 w-full rounded-xl bg-gray-900 py-2 text-center text-xs font-bold text-white shadow-xs hover:bg-black transition flex items-center justify-center gap-1.5"
-            >
-              <span>Instant 1-Click Login</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             {error && (

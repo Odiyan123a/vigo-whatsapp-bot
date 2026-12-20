@@ -3,7 +3,7 @@
 /* ===================================================================
    Admin — WhatsApp AI Bot Hub & Human Takeover Manager
    Features:
-   - Live WhatsApp Bridge Status (+91 ***REMOVED_PHONE_NUMBER***)
+   - Live WhatsApp Bridge Status
    - Human Handover / Manual Mode: Disable/Enable AI per customer phone
    - Quick Manual Takeover input & Active Handover list
    - 1-Click WhatsApp direct chat link
@@ -66,7 +66,7 @@ export default function AdminWhatsAppPage() {
   const [loadingCustomers, setLoadingCustomers] = useState(true);
 
   // Link generator
-  const [customPhone, setCustomPhone] = useState('***REMOVED_PHONE_NUMBER***');
+  const [customPhone, setCustomPhone] = useState('');
   const [customProduct, setCustomProduct] = useState('Ultra Wireless Bluetooth Earbuds TWS');
   const [generatedLink, setGeneratedLink] = useState('');
   const [copiedGenLink, setCopiedGenLink] = useState(false);
@@ -216,7 +216,7 @@ export default function AdminWhatsAppPage() {
             className="inline-flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 shadow-sm hover:bg-emerald-100 transition"
           >
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Bot Live (+91 ***REMOVED_PHONE_NUMBER***)</span>
+            <span>Bot Live</span>
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>

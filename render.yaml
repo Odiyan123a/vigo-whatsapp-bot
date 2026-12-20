@@ -10,8 +10,8 @@ services:
       - key: PORT
         value: 3001
       - key: GROQ_API_KEY
-        value: ***REMOVED_GROQ_KEY***
+        sync: false
       - key: NEXT_PUBLIC_SUPABASE_URL
-        value: https://amcuigaixfgmokxuiouv.supabase.co
+        sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY
-        value: ***REMOVED_SUPABASE_KEY***
+        sync: false

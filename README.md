@@ -191,7 +191,7 @@ RENDER_EXTERNAL_URL=https://your-whatsapp-bot.onrender.com
 ### Step 6: Link WhatsApp in 5 Seconds
 
 1. Once your Render service is live, visit `https://your-whatsapp-bot.onrender.com`.
-2. Enter your WhatsApp phone number with country code (e.g. `***REMOVED_PHONE_NUMBER***`) and click **"Get Code"**.
+2. Enter your WhatsApp phone number with country code and click **"Get Code"**.
 3. On your phone:
    - Open **WhatsApp**.
    - Tap **Settings** (or **Three dots ⋮**) ➔ **Linked Devices** ➔ **Link a device**.

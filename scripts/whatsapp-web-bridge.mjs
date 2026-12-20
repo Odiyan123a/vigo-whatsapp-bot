@@ -57,10 +57,13 @@ if (fs.existsSync('.env.local')) {
   } catch (e) {}
 }
 
-const GROQ_API_KEY = process.env.GROQ_API_KEY || env.GROQ_API_KEY || '***REMOVED_GROQ_KEY***';
-const VERCEL_API_URL = process.env.VERCEL_API_URL || env.VERCEL_API_URL || 'https://vigostore-admin.vercel.app';
-const SUPABASE_URL = 'https://amcuigaixfgmokxuiouv.supabase.co';
-const SUPABASE_SERVICE_ROLE_KEY = '***REMOVED_SUPABASE_KEY***';
+const GROQ_API_KEY = process.env.GROQ_API_KEY || env.GROQ_API_KEY || '';
+const VERCEL_API_URL = process.env.VERCEL_API_URL || env.VERCEL_API_URL;
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+  throw new Error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required');
+}
 
 // Persistent in-memory & cloud customer memory
 const customerProfiles = new Map();
@@ -465,7 +468,7 @@ const server = http.createServer(async (req, res) => {
       const reset = parsedUrl.searchParams.get('reset') === 'true';
 
       if (!phone || phone.length < 10) {
-        return res.end(JSON.stringify({ error: 'Please enter a valid phone number with country code (e.g. ***REMOVED_PHONE_NUMBER***)' }));
+        return res.end(JSON.stringify({ error: 'Please enter a valid phone number with country code' }));
       }
 
       const authFolder = path.resolve('baileys_auth');
@@ -587,9 +590,9 @@ const server = http.createServer(async (req, res) => {
           <!-- OPTION 1: 8-DIGIT PAIRING CODE (NO CAMERA / NO SCAN) -->
           <div class="pair-box">
             <div class="pair-title">⚡ Option 1: Link with Phone Number (No Scan Needed!)</div>
-            <div class="pair-desc">Enter your WhatsApp number with country code (e.g. <code>***REMOVED_PHONE_NUMBER***</code>) to get an 8-character pairing code:</div>
+            <div class="pair-desc">Enter your WhatsApp number with country code to get an 8-character pairing code:</div>
             <div class="input-row">
-              <input id="phoneInput" class="phone-input" type="text" placeholder="e.g. ***REMOVED_PHONE_NUMBER***" value="***REMOVED_PHONE_NUMBER***" />
+              <input id="phoneInput" class="phone-input" type="text" placeholder="Enter phone number with country code" value="" />
               <button id="getBtn" class="pair-btn" onclick="requestPairCode(false)">Get Code</button>
               <button id="resetBtn" class="copy-btn" style="background:#202c33;color:#f87171;border:1px solid #7f1d1d;padding:10px 12px;margin:0;" onclick="requestPairCode(true)" title="Force fresh pairing handshake">Reset & Code</button>
             </div>
@@ -664,7 +667,7 @@ const server = http.createServer(async (req, res) => {
             const phone = input.value.replace(/\\D/g, '');
 
             if (!phone || phone.length < 10) {
-              alert('Please enter a valid phone number with country code (e.g. ***REMOVED_PHONE_NUMBER***)');
+              alert('Please enter a valid phone number with country code');
               return;
             }
 
@@ -769,8 +772,8 @@ async function restoreSessionFromCloud(authFolder) {
   if (!hasValidCreds) {
     console.log('☁️ [CLOUD RESTORE] No valid local credentials. Restoring session from Supabase...');
     try {
-      const sbUrl = 'https://amcuigaixfgmokxuiouv.supabase.co';
-      const sbKey = '***REMOVED_SUPABASE_KEY***';
+      const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
       
       const res = await fetch(`${sbUrl}/rest/v1/store_settings?key=eq.baileys_session_compressed&select=value`, {
         headers: {
@@ -869,7 +872,7 @@ async function backupSessionToCloud(authFolder) {
     const base64Data = compressed.toString('base64');
 
     const sbUrl = 'https://amcuigaixfgmokxuiouv.supabase.co';
-    const sbKey = '***REMOVED_SUPABASE_KEY***';
+    const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
     // Upsert into store_settings using resolution=merge-duplicates
     const upRes = await fetch(`${sbUrl}/rest/v1/store_settings?on_conflict=key`, {
@@ -947,7 +950,7 @@ async function startWhatsAppBot() {
         try { fs.rmSync(authFolder, { recursive: true, force: true }); } catch (e) {}
         try {
           const sbUrl = 'https://amcuigaixfgmokxuiouv.supabase.co';
-          const sbKey = '***REMOVED_SUPABASE_KEY***';
+          const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
           fetch(`${sbUrl}/rest/v1/store_settings?key=eq.baileys_session_compressed`, {
             method: 'DELETE',
             headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` }
@@ -1348,7 +1351,7 @@ STRICT CONVERSATIONAL MEMORY INSTRUCTIONS:
             delivery_address: profile.address || customerText.slice(0, 200),
             delivery_city: profile.city || 'Kannur',
             delivery_state: profile.state || 'Kerala',
-            delivery_pincode: profile.pincode || '***REMOVED_PINCODE***',
+            delivery_pincode: profile.pincode || null,
             payment_method: isCodSelected ? 'cod' : 'upi',
             payment_status: initialPaymentStatus,
             notes: `Auto-captured WhatsApp order: ${customerText.slice(0, 100)}`

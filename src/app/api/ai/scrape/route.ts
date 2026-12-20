@@ -10,11 +10,17 @@ import { scrapeProductDetails } from '@/lib/scraper';
 
 export const dynamic = 'force-dynamic';
 
-const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://amcuigaixfgmokxuiouv.supabase.co').replace(/\/$/, '');
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '***REMOVED_SUPABASE_KEY***';
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '') as string;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY as string;
 
 export async function POST(request: NextRequest) {
   try {
+    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+      return NextResponse.json(
+        { success: false, error: 'Supabase storage is not configured' },
+        { status: 503 }
+      );
+    }
     const auth = await checkAdminAuth(request);
     if (!auth.authorized) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });

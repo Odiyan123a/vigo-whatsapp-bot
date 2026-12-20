@@ -133,14 +133,18 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <a
-                  href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '***REMOVED_PHONE_NUMBER***'}?text=Hi%20Vigo%20Store,%20I%20need%20help%20with%20an%20order`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-black hover:underline"
-                >
-                  WhatsApp Support
-                </a>
+                {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? (
+                  <a
+                    href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=Hi%20Vigo%20Store,%20I%20need%20help%20with%20an%20order`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition hover:text-black hover:underline"
+                  >
+                    WhatsApp Support
+                  </a>
+                ) : (
+                  <span className="text-gray-400">WhatsApp Support unavailable</span>
+                )}
               </li>
               <li>
                 <Link href="/checkout" className="transition hover:text-black hover:underline">

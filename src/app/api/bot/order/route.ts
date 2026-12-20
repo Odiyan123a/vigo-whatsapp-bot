@@ -58,7 +58,13 @@ export async function POST(request: NextRequest) {
 
     // 2. Normalize customer phone (10 digits)
     const rawDigits = (customer_phone || '').replace(/\D/g, '');
-    const cleanPhone = rawDigits.slice(-10) || '***REMOVED_PHONE_NUMBER***';
+    const cleanPhone = rawDigits.slice(-10);
+    if (!cleanPhone) {
+      return NextResponse.json(
+        { success: false, error: 'A valid customer phone number is required' },
+        { status: 400 }
+      );
+    }
 
     // 3. Look up or create customer
     let { data: existingCustomers } = await admin
@@ -78,7 +84,7 @@ export async function POST(request: NextRequest) {
           address: delivery_address || 'Address pending',
           city: delivery_city || 'City pending',
           state: delivery_state || 'State pending',
-          pincode: delivery_pincode || '000000',
+          pincode: delivery_pincode || null,
           whatsapp_chat_id: cleanPhone,
         })
         .select()
@@ -149,7 +155,7 @@ export async function POST(request: NextRequest) {
         delivery_address: delivery_address || customer.address || 'Address pending',
         delivery_city: delivery_city || customer.city || 'City pending',
         delivery_state: delivery_state || customer.state || 'State pending',
-        delivery_pincode: delivery_pincode || customer.pincode || '000000',
+        delivery_pincode: delivery_pincode || customer.pincode || null,
         notes: finalNotes,
       })
       .select()

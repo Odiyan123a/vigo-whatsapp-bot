@@ -28,7 +28,7 @@ async function runHealthCheck() {
 
   // Check Database Products count & Categories count
   const SUPABASE_URL = 'https://amcuigaixfgmokxuiouv.supabase.co';
-  const KEY = '***REMOVED_SUPABASE_KEY***';
+  const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
   
   try {
     const pRes = await fetch(`${SUPABASE_URL}/rest/v1/products?select=id,name,price,is_active,images`, {

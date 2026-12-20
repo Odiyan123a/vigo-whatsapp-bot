@@ -24,8 +24,7 @@ export interface CommanderConfig {
 }
 
 // Default Fallback Keys & Endpoints
-const DEFAULT_GROQ_KEY =
-  process.env.GROQ_API_KEY || '***REMOVED_GROQ_KEY***';
+const DEFAULT_GROQ_KEY = process.env.GROQ_API_KEY;
 
 export const COMMANDER_TOOLS = [
   {

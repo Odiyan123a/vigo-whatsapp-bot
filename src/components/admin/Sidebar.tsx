@@ -132,9 +132,6 @@ export default function Sidebar() {
                 Live 24/7
               </span>
             </div>
-            <div className="mt-1 font-mono text-xs text-gray-800 font-semibold">
-              +91 ***REMOVED_PHONE_NUMBER***
-            </div>
           </div>
         </div>
       </nav>

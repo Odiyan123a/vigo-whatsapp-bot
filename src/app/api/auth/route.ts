@@ -57,50 +57,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 1. MASTER ADMIN AUTHENTICATION
-    // Accepts ID: admin or admin@vigostore.com and Password: admin or admin123
-    const isMasterAdmin =
-      (username === 'admin' || username === 'admin@vigostore.com') &&
-      (password === 'admin' || password === 'admin123');
-
-    if (isMasterAdmin) {
-      clearRateLimit(ip);
-
-      const response = NextResponse.json(
-        {
-          success: true,
-          data: {
-            user: {
-              id: 'master-admin',
-              email: 'admin@vigostore.com',
-              role: 'admin',
-            },
-            session: {
-              access_token: '***REMOVED_ADMIN_TOKEN***',
-              expires_at: Math.floor(Date.now() / 1000) + 7 * 86400,
-            },
-          },
-          message: 'Full master admin access granted!',
-        } satisfies ApiResponse,
-        { status: 200 }
-      );
-
-      // Set 7-day persistent admin cookies
-      response.cookies.set('admin_demo_session', 'true', {
-        path: '/',
-        maxAge: 7 * 86400,
-        sameSite: 'lax',
-      });
-      response.cookies.set('admin_session_token', 'true', {
-        path: '/',
-        maxAge: 7 * 86400,
-        sameSite: 'lax',
-      });
-
-      return response;
-    }
-
-    // 2. Supabase Auth Fallback
+    // 1. Supabase authentication
     try {
       const supabase = createServerSupabaseClient();
       const { data, error } = await supabase.auth.signInWithPassword({

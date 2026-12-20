@@ -53,7 +53,8 @@ export async function getLnkBioAccessToken(): Promise<string> {
 /** Publish a single product to Lnk.Bio with its WhatsApp order link */
 export async function publishProductToLnkBio(product: Product): Promise<LnkBioLinkResponse> {
   const token = await getLnkBioAccessToken();
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '***REMOVED_PHONE_NUMBER***';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  if (!whatsappNumber) throw new Error('NEXT_PUBLIC_WHATSAPP_NUMBER is not configured');
 
   const orderText = encodeURIComponent(
     `Hi VIGO STORE! I want to order:\n🛍️ *${product.name}*\n💰 Price: ${formatPrice(product.price)}\n\nPlease share delivery details.`

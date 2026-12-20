@@ -4,10 +4,10 @@
    Floating WhatsApp Button — Fixed bottom-right with pulse animation
    =================================================================== */
 
-const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '***REMOVED_PHONE_NUMBER***';
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 export default function WhatsAppButton() {
+  if (!WHATSAPP_NUMBER) return null;
   return (
     <a
       href={`https://wa.me/${WHATSAPP_NUMBER}`}

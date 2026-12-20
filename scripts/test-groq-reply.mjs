@@ -1,7 +1,7 @@
 async function testAiReply() {
   const SUPABASE_URL = 'https://amcuigaixfgmokxuiouv.supabase.co';
-  const KEY = '***REMOVED_SUPABASE_KEY***';
-  const GROQ_API_KEY = '***REMOVED_GROQ_KEY***';
+  const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 
   const sRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?select=key,value`, {
     headers: { 'apikey': KEY, 'Authorization': `Bearer ${KEY}` }

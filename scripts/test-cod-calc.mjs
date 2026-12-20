@@ -1,5 +1,5 @@
 async function testCodOrderCalculation() {
-  const GROQ_API_KEY = '***REMOVED_GROQ_KEY***';
+  const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
   const shippingFee = '40';
   const codFee = '49';
   const directive = 'When a customer asks for Cash on Delivery (COD), inform them that a COD fee of ₹49 will be applied to the order.';

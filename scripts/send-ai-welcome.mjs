@@ -1,8 +1,10 @@
 import https from 'https';
 
-const token = '***REMOVED_WHATSAPP_TOKEN***';
+const token = process.env.WHATSAPP_ACCESS_TOKEN || '';
+if (!token) throw new Error('WHATSAPP_ACCESS_TOKEN is required');
 const phoneNumberId = '1468217056367724';
-const adminPhone = '***REMOVED_PHONE_NUMBER***';
+const adminPhone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+if (!adminPhone) throw new Error('NEXT_PUBLIC_WHATSAPP_NUMBER is required');
 
 const message = `🤖 *VIGO AI SALES BOT IS CONNECTED!*
 

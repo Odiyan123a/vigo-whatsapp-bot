@@ -10,6 +10,7 @@ import { useState } from 'react';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
   return (
     <div className="fixed inset-x-0 top-0 z-50">
@@ -58,15 +59,17 @@ export default function Header() {
 
           {/* Right Action Icons */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <Link
-              href="https://wa.me/***REMOVED_PHONE_NUMBER***?text=Hi%20Vigo%20Store!%20I%20have%20a%20question%20about%20your%20products."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 border border-emerald-200 transition hover:bg-emerald-100"
-            >
-              <MessageSquare className="h-3.5 w-3.5 fill-current" />
-              <span>WhatsApp</span>
-            </Link>
+            {whatsappNumber && (
+              <Link
+                href={`https://wa.me/${whatsappNumber}?text=Hi%20Vigo%20Store!%20I%20have%20a%20question%20about%20your%20products.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 border border-emerald-200 transition hover:bg-emerald-100"
+              >
+                <MessageSquare className="h-3.5 w-3.5 fill-current" />
+                <span>WhatsApp</span>
+              </Link>
+            )}
 
             <Link
               href="/checkout"

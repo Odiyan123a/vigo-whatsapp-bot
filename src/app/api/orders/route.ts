@@ -184,7 +184,7 @@ export async function POST(request: NextRequest) {
         delivery_address: delivery_address || customer?.address || 'Address pending',
         delivery_city: delivery_city || customer?.city || 'City pending',
         delivery_state: delivery_state || customer?.state || 'State pending',
-        delivery_pincode: delivery_pincode || customer?.pincode || '000000',
+        delivery_pincode: delivery_pincode || customer?.pincode || null,
         notes: notes || null,
       })
       .select()
@@ -278,7 +278,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Send instant WhatsApp notification to admin!
-    const adminPhone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '***REMOVED_PHONE_NUMBER***';
+    const adminPhone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
     const { data: customerInfo } = await admin
       .from('customers')
       .select('name, phone, address, city, pincode')
@@ -294,9 +294,11 @@ export async function POST(request: NextRequest) {
 
 👉 Meesho Hub: https://vigostore-admin.vercel.app/admin/meesho`;
 
-    sendWhatsAppMessage(adminPhone, alertMessage).catch((err) =>
-      console.warn('Failed to send admin WhatsApp order alert:', err)
-    );
+    if (adminPhone) {
+      sendWhatsAppMessage(adminPhone, alertMessage).catch((err) =>
+        console.warn('Failed to send admin WhatsApp order alert:', err)
+      );
+    }
 
     return NextResponse.json(
       {

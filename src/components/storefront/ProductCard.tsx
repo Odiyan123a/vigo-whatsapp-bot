@@ -8,8 +8,7 @@ import { Package, Star, ShoppingBag, ArrowRight } from 'lucide-react';
 import type { Product } from '@/types';
 import { formatPrice, whatsappOrderLink } from '@/lib/utils';
 
-const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '***REMOVED_PHONE_NUMBER***';
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
 
 interface ProductCardProps {
   product: Product;
@@ -138,6 +137,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <span>Buy Now</span>
           </Link>
 
+          {WHATSAPP_NUMBER ? (
           <a
             href={whatsappOrderLink(
               WHATSAPP_NUMBER,
@@ -156,6 +156,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             </svg>
             <span>WhatsApp</span>
           </a>
+          ) : null}
         </div>
       </div>
     </div>

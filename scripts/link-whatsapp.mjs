@@ -7,7 +7,7 @@ import zlib from 'zlib';
 import readline from 'readline';
 
 const SUPABASE_URL = 'https://amcuigaixfgmokxuiouv.supabase.co';
-const SUPABASE_SERVICE_ROLE_KEY = '***REMOVED_SUPABASE_KEY***';
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 const authFolder = path.resolve('baileys_auth_local');
 
@@ -75,7 +75,7 @@ async function start() {
 
   let targetPhone = process.argv[2] || '';
   if (!targetPhone) {
-    targetPhone = await askQuestion('Enter WhatsApp number with country code (e.g. ***REMOVED_PHONE_NUMBER***) or press ENTER for QR scan: ');
+    targetPhone = await askQuestion('Enter WhatsApp number with country code or press ENTER for QR scan: ');
   }
 
   const cleanPhone = targetPhone.replace(/\D/g, '');

@@ -19,7 +19,7 @@ export default function AdminSettingsPage() {
   const [shippingFee, setShippingFee] = useState('40');
   const [codFee, setCodFee] = useState('49');
   const [freeShippingThreshold, setFreeShippingThreshold] = useState('999');
-  const [whatsappNumber, setWhatsappNumber] = useState('***REMOVED_PHONE_NUMBER***');
+  const [whatsappNumber, setWhatsappNumber] = useState('');
   const [upiId, setUpiId] = useState('***REMOVED_UPI_ID***');
   const [upiName, setUpiName] = useState('***REMOVED_MERCHANT_NAME***');
   const [upiEnabled, setUpiEnabled] = useState(true);
@@ -149,7 +149,7 @@ export default function AdminSettingsPage() {
             </div>
             <div>
               <label className="block text-xs font-semibold uppercase text-vigo-gray-600 mb-1">
-                WhatsApp Business Number (e.g. ***REMOVED_PHONE_NUMBER***)
+                WhatsApp Business Number
               </label>
               <input
                 type="text"

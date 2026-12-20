@@ -150,7 +150,7 @@ INSERT INTO store_settings (key, value) VALUES
   ('store_name', 'VIGO STORE'),
   ('shipping_fee', '79'),
   ('free_shipping_threshold', '999'),
-  ('whatsapp_number', '***REMOVED_PHONE_NUMBER***'),
+  ('whatsapp_number', ''),
   ('currency', 'INR'),
   ('cod_enabled', 'true'),
   ('upi_enabled', 'true'),
@@ -314,6 +314,6 @@ INSERT INTO store_settings (key, value, description) VALUES
   ('shipping_fee', '49', 'Standard delivery fee in INR'),
   ('free_shipping_threshold', '999', 'Free shipping for orders above this INR amount'),
   ('store_name', 'VIGO STORE', 'Store brand name'),
-  ('support_phone', '***REMOVED_PHONE_NUMBER***', 'WhatsApp support number'),
+  ('support_phone', '', 'WhatsApp support number'),
   ('merchant_upi_id', 'vigostore@upi', 'Default UPI ID for customer QR / payments')
 ON CONFLICT (key) DO NOTHING;

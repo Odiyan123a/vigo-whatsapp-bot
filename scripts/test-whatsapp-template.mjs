@@ -15,7 +15,8 @@ envText.split('\n').forEach(line => {
 
 const phoneNumberId = env.WHATSAPP_PHONE_NUMBER_ID || '1468217056367724';
 const accessToken = env.WHATSAPP_ACCESS_TOKEN;
-const adminPhone = '***REMOVED_PHONE_NUMBER***';
+const adminPhone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+if (!adminPhone) throw new Error('NEXT_PUBLIC_WHATSAPP_NUMBER is required');
 
 const postData = JSON.stringify({
   messaging_product: 'whatsapp',

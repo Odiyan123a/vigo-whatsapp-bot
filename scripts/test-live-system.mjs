@@ -42,7 +42,28 @@ async function runTests() {
   console.log("   VIGO STORE - COMPLETE LIVE SYSTEM VERIFICATION  ");
   console.log("==================================================\n");
 
-  const BASE_URL = "https://vigostore-admin.vercel.app";
+  const BASE_URL = process.env.TEST_BASE_URL || "https://vigostore-admin.vercel.app";
+  const testCustomer = {
+    name: process.env.TEST_CUSTOMER_NAME,
+    phone: process.env.TEST_CUSTOMER_PHONE,
+    email: process.env.TEST_CUSTOMER_EMAIL,
+    address: process.env.TEST_CUSTOMER_ADDRESS,
+    city: process.env.TEST_CUSTOMER_CITY,
+    state: process.env.TEST_CUSTOMER_STATE,
+    pincode: process.env.TEST_CUSTOMER_PINCODE,
+  };
+  const testAddress = {
+    delivery_address: process.env.TEST_DELIVERY_ADDRESS,
+    delivery_city: process.env.TEST_DELIVERY_CITY,
+    delivery_state: process.env.TEST_DELIVERY_STATE,
+    delivery_pincode: process.env.TEST_DELIVERY_PINCODE,
+  };
+  if (!testCustomer.name || !testCustomer.phone || !testCustomer.address ||
+      !testCustomer.city || !testCustomer.state || !testCustomer.pincode ||
+      !testAddress.delivery_address || !testAddress.delivery_city ||
+      !testAddress.delivery_state || !testAddress.delivery_pincode) {
+    throw new Error('Set TEST_CUSTOMER_* and TEST_DELIVERY_* environment variables before running this live test');
+  }
 
   // STEP 1: Check Public Products API on Vercel
   console.log("👉 [1/6] Checking Live Products API on Vercel...");
@@ -65,15 +86,7 @@ async function runTests() {
   const customerRes = await request(`${BASE_URL}/api/customers`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' }
-  }, {
-    name: "Akshay Customer (Live Test)",
-    phone: "***REMOVED_PHONE_NUMBER***",
-    email: "akshay.test@vigostore.in",
-    address: "42 MG Road, Indiranagar",
-    city: "Bengaluru",
-    state: "Karnataka",
-    pincode: "***REMOVED_PINCODE***"
-  });
+  }, testCustomer);
 
   let customerId = customerRes.data?.data?.id;
   if (!customerId) {
@@ -89,10 +102,7 @@ async function runTests() {
   console.log("\n👉 [3/6] Placing Live Test Customer Order via Cloud API...");
   const testOrderPayload = {
     customer_id: customerId,
-    delivery_address: "Flat 402, Sunshine Towers, MG Road",
-    delivery_city: "Bengaluru",
-    delivery_state: "Karnataka",
-    delivery_pincode: "***REMOVED_PINCODE***",
+    ...testAddress,
     payment_method: "upi",
     items: [
       {
@@ -118,7 +128,7 @@ async function runTests() {
     console.log(`   - Payment Method: ${order.payment_method.toUpperCase()}`);
     console.log(`   - Payment Status: ${order.payment_status}`);
     console.log(`   - Delivery Address: ${order.delivery_address}, ${order.delivery_city}, ${order.delivery_pincode}`);
-    console.log(`   - Admin Alert: Triggered for +91 ***REMOVED_PHONE_NUMBER***`);
+    console.log(`   - Admin Alert: ${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? 'Configured' : 'Not configured'}`);
 
     // STEP 4: Verify Direct UPI QR & Link
     console.log("\n👉 [4/6] Generating Direct UPI QR & Link...");
@@ -128,7 +138,7 @@ async function runTests() {
     }, {
       order_id: order.id,
       amount: order.total_amount,
-      customer_name: "Akshay Customer"
+      customer_name: testCustomer.name
     });
 
     console.log(`HTTP Status: ${upiRes.status}`);
@@ -169,8 +179,8 @@ async function runTests() {
       console.log(`   - Attached UTR: ${fullOrder.utr_number || mockUtr}`);
       console.log(`   - Ready-to-Paste Meesho Address:`);
       console.log(`     ------------------------------------------------`);
-      console.log(`     Name:    ${fullOrder.customer?.name || "Akshay Customer"}`);
-      console.log(`     Phone:   ${fullOrder.customer?.phone || "***REMOVED_PHONE_NUMBER***"}`);
+      console.log(`     Name:    ${fullOrder.customer?.name || testCustomer.name}`);
+      console.log(`     Phone:   ${fullOrder.customer?.phone || testCustomer.phone}`);
       console.log(`     Address: ${fullOrder.delivery_address}`);
       console.log(`     City:    ${fullOrder.delivery_city}`);
       console.log(`     State:   ${fullOrder.delivery_state}`);
