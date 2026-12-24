@@ -1,13 +1,9 @@
 /* ===================================================================
-   Supabase — Browser Client (for client components)
-   Uses the public anon key — all queries go through RLS.
+   Offline Mode — Browser Client (Disconnected from Supabase API)
    =================================================================== */
 
-import { createBrowserClient } from '@supabase/ssr';
+import { createOfflineClient } from '@/lib/supabase/offline-stub';
 
 export function createClient() {
-  return createBrowserClient<any>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  return createOfflineClient();
 }

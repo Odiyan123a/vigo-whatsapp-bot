@@ -3,7 +3,7 @@
 /* ===================================================================
    Admin — WhatsApp AI Bot Hub & Human Takeover Manager
    Features:
-   - Live WhatsApp Bridge Status
+   - Live WhatsApp Bridge Status (+91 8891676251)
    - Human Handover / Manual Mode: Disable/Enable AI per customer phone
    - Quick Manual Takeover input & Active Handover list
    - 1-Click WhatsApp direct chat link
@@ -66,7 +66,7 @@ export default function AdminWhatsAppPage() {
   const [loadingCustomers, setLoadingCustomers] = useState(true);
 
   // Link generator
-  const [customPhone, setCustomPhone] = useState('');
+  const [customPhone, setCustomPhone] = useState('918891676251');
   const [customProduct, setCustomProduct] = useState('Ultra Wireless Bluetooth Earbuds TWS');
   const [generatedLink, setGeneratedLink] = useState('');
   const [copiedGenLink, setCopiedGenLink] = useState(false);
@@ -180,7 +180,7 @@ export default function AdminWhatsAppPage() {
         {
           role: 'assistant',
           content:
-            '⚡ [Simulation]: Sure! Here is the official photo of the watch. Price is ₹499 with free delivery on orders above ₹999. UPI ID: ***REMOVED_UPI_ID***.',
+            '⚡ [Simulation]: Sure! Here is the official photo of the watch. Price is ₹499 with free delivery on orders above ₹999. UPI ID: akshayy38@fam.',
         },
       ]);
     } finally {
@@ -207,22 +207,16 @@ export default function AdminWhatsAppPage() {
           </p>
         </div>
 
-        {/* Live Bot Status Badge */}
+        {/* Offline Bot Status Badge */}
         <div className="flex items-center gap-2">
-          <a
-            href="https://vigo-whatsapp-bot.onrender.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 shadow-sm hover:bg-emerald-100 transition"
-          >
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Bot Live</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-800 shadow-sm">
+            <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
+            <span>Bot Offline &amp; Disconnected</span>
+          </div>
         </div>
       </div>
 
-      {/* ─── 24/7 UPTIME & SESSION PERSISTENCE CONTROLS ─── */}
+      {/* ─── OFFLINE / DISCONNECTED NOTICE ─── */}
       <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
@@ -231,53 +225,41 @@ export default function AdminWhatsAppPage() {
             </div>
             <div>
               <h2 className="text-sm font-bold text-gray-900">
-                24/7 WhatsApp AI Gateway & Cloud Session Sync
+                WhatsApp AI Gateway — Offline &amp; Disconnected
               </h2>
               <p className="text-xs text-gray-500">
-                Your WhatsApp credentials are auto-synced to Supabase so you don&apos;t have to re-scan on server restarts.
+                All external APIs, WhatsApp sessions, and cloud sync endpoints have been removed and disconnected.
               </p>
             </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <a
-              href="https://vigo-whatsapp-bot.onrender.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gray-900 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-black transition"
-            >
-              <span>Open WhatsApp QR / Status Screen</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-2 text-xs">
           <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
             <div className="font-semibold text-gray-500 uppercase text-[10px]">Cloud Session Sync</div>
-            <div className="mt-1 font-bold text-emerald-700 flex items-center gap-1.5">
+            <div className="mt-1 font-bold text-rose-700 flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4" />
-              <span>Real-Time Supabase Sync</span>
+              <span>Disconnected</span>
             </div>
-            <div className="mt-0.5 text-[11px] text-gray-400">All session keys auto-saved to cloud</div>
+            <div className="mt-0.5 text-[11px] text-gray-400">Session keys wiped &amp; disabled</div>
           </div>
 
           <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
-            <div className="font-semibold text-gray-500 uppercase text-[10px]">Anti-Sleep Keepalive</div>
+            <div className="font-semibold text-gray-500 uppercase text-[10px]">API Endpoints</div>
             <div className="mt-1 font-bold text-gray-900 flex items-center gap-1.5">
               <RefreshCw className="h-4 w-4 text-gray-700" />
-              <span>Active Cloud Pinger</span>
+              <span>All Removed</span>
             </div>
-            <div className="mt-0.5 text-[11px] text-gray-400">Pings Render gateway every 5m</div>
+            <div className="mt-0.5 text-[11px] text-gray-400">Zero outbound API connections</div>
           </div>
 
           <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-3">
-            <div className="font-semibold text-gray-500 uppercase text-[10px]">Zero-Downtime Option</div>
+            <div className="font-semibold text-gray-500 uppercase text-[10px]">System Mode</div>
             <div className="mt-1 font-bold text-gray-900 flex items-center gap-1.5">
-              <Zap className="h-4 w-4 text-amber-500" />
-              <span>Run Locally: start-bot.bat</span>
+              <Zap className="h-4 w-4 text-gray-500" />
+              <span>Offline</span>
             </div>
-            <div className="mt-0.5 text-[11px] text-gray-400">Double-click on PC to run 24/7</div>
+            <div className="mt-0.5 text-[11px] text-gray-400">All integrations shut down</div>
           </div>
         </div>
       </div>

@@ -5,13 +5,7 @@ services:
     plan: free
     region: singapore
     buildCommand: npm install --omit=dev
-    startCommand: node --experimental-websocket scripts/whatsapp-web-bridge.mjs
+    startCommand: node scripts/whatsapp-web-bridge.mjs
     envVars:
       - key: PORT
         value: 3001
-      - key: GROQ_API_KEY
-        sync: false
-      - key: NEXT_PUBLIC_SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false

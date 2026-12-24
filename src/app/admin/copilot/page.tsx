@@ -317,13 +317,14 @@ Type your command below or use the quick actions on the left!`,
 
             <div>
               <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300">
-                API Key {provider === 'nvidia' ? '(nvapi-...)' : '(Optional override)'}
+                API Key (Offline Mode — APIs Disabled)
               </label>
               <input
                 type="password"
                 value={apiKey}
+                disabled
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder={provider === 'nvidia' ? 'Paste your NVIDIA API Key' : 'Using default Groq key'}
+                placeholder="APIs removed and disconnected"
                 className="mt-1 w-full rounded-xl border border-gray-200 bg-gray-50 p-2.5 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
               />
             </div>
